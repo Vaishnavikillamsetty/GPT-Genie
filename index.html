@@ -3,130 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gemini API Chat</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Custom font for a modern look */
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-    </style>
+    <title>GPT-Genie: rub the lamp, ask anything</title>
+    <meta name="description" content="A genie in a lamp that answers your questions with Google's Gemini.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a1fc9'/%3E%3Cpath d='M4 15q5 0 7 3h11q2-6 7-6-1 11-11 12h-5q-6-1-9-9z' fill='%23ffb84d'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Albert+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-2xl border border-gray-200">
-        <h1 class="text-3xl font-extrabold text-center text-gray-800 mb-8">Chat with Gemini</h1>
+<body>
+    <canvas id="smoke" aria-hidden="true"></canvas>
 
-        <form id="geminiForm" class="space-y-6">
-            <div>
-                <label for="prompt" class="block text-lg font-medium text-gray-700 mb-2">Enter your prompt:</label>
-                <textarea
-                    id="prompt"
-                    name="prompt"
-                    rows="6"
-                    class="mt-1 block w-full p-4 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 placeholder-gray-400 resize-y"
-                    placeholder="Type your message here..."
-                    required
-                ></textarea>
-            </div>
+    <main>
+        <section class="stage">
+            <h1>GPT-Genie</h1>
+            <p class="lead">Rub the lamp, then ask. The answers come from Google&rsquo;s Gemini.</p>
 
-            <button
-                type="submit"
-                id="submitButton"
-                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-lg font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300 ease-in-out transform hover:scale-105"
-            >
-                Send to Gemini
-            </button>
-        </form>
+            <svg id="scene" viewBox="0 0 520 560" role="img" aria-label="A genie floating out of a brass lamp">
+                <g id="genie">
+                    <path class="tail" d="M262 470C330 440 300 400 250 385C190 365 190 320 220 300H312C352 340 330 375 300 385C350 410 340 455 262 470Z" fill="#ff8fc7"/>
+                    <g class="body">
+                        <g class="arm left"><path d="M200 236Q140 236 128 176" stroke="#ff8fc7" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M117 190h24" stroke="#ffb84d" stroke-width="13" stroke-linecap="round"/><circle cx="126" cy="162" r="20" fill="#ff8fc7"/></g>
+                        <g class="arm right"><path d="M328 236Q388 246 400 196" stroke="#ff8fc7" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M388 208h24" stroke="#ffb84d" stroke-width="13" stroke-linecap="round"/><circle cx="402" cy="180" r="20" fill="#ff8fc7"/></g>
+                        <path d="M184 226q80-36 160 0-4 84-46 104h-68q-42-20-46-104z" fill="#ff8fc7"/>
+                        <path d="M184 226q34-16 50-18l30 62 30-62q16 2 50 18l-16 74-42-10-22-20-22 20-42 10z" fill="#1c0a5c"/>
+                        <path d="M212 302h104v22H212z" fill="#ffb84d"/><circle cx="264" cy="313" r="12" fill="#1c0a5c"/>
+                        <g class="head">
+                            <path d="M208 138a56 62 0 0 1 112 0q0 74-56 78-56-4-56-78z" fill="#ffa6d3"/>
+                            <circle cx="204" cy="150" r="13" fill="#ffa6d3"/><circle cx="324" cy="150" r="13" fill="#ffa6d3"/><circle cx="203" cy="168" r="7" fill="#ffb84d"/><circle cx="325" cy="168" r="7" fill="#ffb84d"/>
+                            <path d="M200 124q-8-62 64-66 72 4 64 66-64-26-128 0z" fill="#fff"/><path d="M202 112q62-28 124 0M212 86q52-24 104 0" stroke="#d8c9ff" stroke-width="6" fill="none"/><circle cx="264" cy="96" r="14" fill="#ff5a3c"/><path d="M264 84q-20-34 6-54 16 26-6 54z" fill="#35d3c9"/>
+                            <g class="eyes"><ellipse cx="241" cy="146" rx="13" ry="15" fill="#fff"/><ellipse cx="287" cy="146" rx="13" ry="15" fill="#fff"/><g id="pupils" fill="#1c0a5c"><circle cx="241" cy="147" r="7"/><circle cx="287" cy="147" r="7"/></g></g>
+                            <path d="M224 124q16-10 30-1M274 123q16-9 30 1" stroke="#1c0a5c" stroke-width="6" stroke-linecap="round" fill="none"/>
+                            <path class="mouth" d="M242 180q22 20 44 0-22 30-44 0z" fill="#1c0a5c"/><path d="M252 206q12 30 24 0z" fill="#1c0a5c"/>
+                        </g>
+                    </g>
+                </g>
+                <g id="lamp" tabindex="0" role="button" aria-label="Rub the lamp">
+                    <ellipse cx="268" cy="546" rx="96" ry="10" fill="#1c0a5c" opacity=".5"/>
+                    <path d="M352 482q66-14 54-44-12-22-46-4" stroke="#d98a1f" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M92 448q62-2 90 32h170q-8 50-64 54h-44q-64-4-100-52-22-20-52-34z" fill="#ffb84d"/><path d="M182 480h170q-3 18-14 30H212q-18-10-30-30z" fill="#ffd28a"/>
+                    <path d="M214 480q50-38 104 0z" fill="#d98a1f"/><circle cx="266" cy="454" r="9" fill="#ffb84d"/><path d="M226 534h80l14 12H212z" fill="#d98a1f"/>
+                    <path class="shine" d="M212 496q30 20 74 16" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+                </g>
+            </svg>
+        </section>
 
-        <div id="responseContainer" class="mt-8 p-6 bg-gray-50 border border-gray-200 rounded-xl shadow-inner hidden">
-            <h2 class="text-xl font-semibold text-gray-800 mb-4">Gemini's Response:</h2>
-            <div id="geminiResponse" class="text-gray-700 leading-relaxed whitespace-pre-wrap"></div>
-            <div id="loadingIndicator" class="text-center text-indigo-500 font-medium mt-4 hidden">
-                <div class="flex items-center justify-center">
-                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    Generating response...
+        <section class="chat" aria-label="Conversation">
+            <div id="log" aria-live="polite">
+                <div id="starters">
+                    <h2>What do you wish to know?</h2>
+                    <button type="button">Explain recursion to a ten-year-old</button>
+                    <button type="button">Plan a week of study before an exam</button>
+                    <button type="button">Suggest three names for a tea stall</button>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <script>
-        // Get references to DOM elements
-        const geminiForm = document.getElementById('geminiForm');
-        const promptInput = document.getElementById('prompt');
-        const submitButton = document.getElementById('submitButton');
-        const responseContainer = document.getElementById('responseContainer');
-        const geminiResponseDiv = document.getElementById('geminiResponse');
-        const loadingIndicator = document.getElementById('loadingIndicator');
-
-        // ***************************************************************************************************
-        // IMPORTANT: YOU MUST REPLACE THE PLACEHOLDER BELOW WITH YOUR ACTUAL DEPLOYED GOOGLE APPS SCRIPT WEB APP URL.
-        // This URL is obtained AFTER you deploy your Google Apps Script (Code.gs) as a web app.
-        // It will look something like: 'https://script.google.com/macros/s/AKfycbz.../exec'
-        // ***************************************************************************************************
-        const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzZ8INKCb6gKecHVel0pl-qXnmFWBtNjYV2jAzufkuteVUZsjA24IKK51bVTVoOUXBy/exec';
-
-        geminiForm.addEventListener('submit', async (event) => {
-            event.preventDefault(); // Prevent default form submission
-
-            const prompt = promptInput.value.trim();
-            if (!prompt) {
-                geminiResponseDiv.textContent = 'Please enter a prompt.';
-                responseContainer.classList.remove('hidden');
-                return;
-            }
-
-            // Clear previous response and show loading indicator
-            geminiResponseDiv.textContent = '';
-            responseContainer.classList.remove('hidden');
-            loadingIndicator.classList.remove('hidden');
-            submitButton.disabled = true; // Disable button during submission
-            submitButton.textContent = 'Sending...';
-
-            try {
-                // Check if the placeholder URL is still present or invalid
-                if (APPS_SCRIPT_WEB_APP_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE' || !APPS_SCRIPT_WEB_APP_URL.startsWith('http')) {
-                    throw new Error('Please update APPS_SCRIPT_WEB_APP_URL in the JavaScript code with your deployed Google Apps Script Web App URL. Refer to the comments in the code.');
-                }
-
-                const response = await fetch(APPS_SCRIPT_WEB_APP_URL, {
-                    method: 'POST',
-                    mode: 'cors', // Required for cross-origin requests
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded', // Standard for form submissions
-                    },
-                    // Send the prompt as form data
-                    body: new URLSearchParams({ prompt: prompt }).toString(),
-                });
-
-                if (!response.ok) {
-                    const errorText = await response.text();
-                    throw new Error(`HTTP error! Status: ${response.status}, Message: ${errorText}`);
-                }
-
-                const data = await response.json(); // Assuming Apps Script returns JSON
-
-                if (data.error) {
-                    geminiResponseDiv.textContent = `Error: ${data.error}`;
-                } else {
-                    geminiResponseDiv.textContent = data.response || 'No response received.';
-                }
-
-            } catch (error) {
-                console.error('Error:', error);
-                geminiResponseDiv.textContent = `Failed to get response: ${error.message}. Please ensure the APPS_SCRIPT_WEB_APP_URL is correctly set and your Apps Script is deployed as a web app with 'Anyone' access.`;
-            } finally {
-                loadingIndicator.classList.add('hidden');
-                submitButton.disabled = false; // Re-enable button
-                submitButton.textContent = 'Send to Gemini';
-            }
-        });
-    </script>
+            <form id="ask">
+                <label for="prompt">Your wish</label>
+                <div class="row">
+                    <textarea id="prompt" rows="2" maxlength="4000" placeholder="Ask the genie..." required></textarea>
+                    <button id="send" type="submit">Ask</button>
+                </div>
+                <p>AI can be wrong, so check important answers. Don&rsquo;t share private details. <button type="button" id="clear" hidden>Start over</button></p>
+            </form>
+        </section>
+    </main>
+    <script src="app.js"></script>
 </body>
 </html>
-
-

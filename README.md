@@ -1,15 +1,15 @@
 # GPT-Genie
 
-A small web chat page that sends your prompt to Google's Gemini API and shows the reply.
+A genie in a brass lamp that answers your questions with Google's Gemini. Rub the lamp and he rises out of the smoke.
 
 ![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat&logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?style=flat&logo=css&logoColor=white)
 ![Google Apps Script](https://img.shields.io/badge/Google%20Apps%20Script-4285F4?style=flat&logo=googleappsscript&logoColor=white)
 ![Gemini API](https://img.shields.io/badge/Gemini%20API-4285F4?style=flat&logo=googlegemini&logoColor=white)
 
 **Live page:** https://vaishnavikillamsetty.github.io/GPT-Genie/
-AI replies are offline until the Apps Script backend is redeployed with a new key.
+The page works, but the genie cannot answer until the Apps Script backend is redeployed with a new key.
 
 ## How it works
 
@@ -25,9 +25,12 @@ flowchart LR
 
 ## Features
 
-- Prompt box with a loading indicator
-- Replies shown on the same page
-- Clear error messages when the backend or key is not set up
+- A hand-drawn SVG genie who watches your pointer, thinks and talks
+- Smoke drawn on a canvas, which leaves the lamp when you rub it
+- Follow-up questions, because recent messages are sent along with each new one
+- Lists, bold text and code in replies, always treated as text and never as HTML
+- Clear messages when the backend is missing, slow or out of free answers
+- Keyboard support, phone layout and no movement for people who turn animations off
 
 ## Set it up
 
@@ -50,19 +53,21 @@ To use another model, add a `GEMINI_MODEL` property. The default is `gemini-flas
    git clone https://github.com/Vaishnavikillamsetty/GPT-Genie.git
    ```
 
-2. In `index.html`, set `APPS_SCRIPT_WEB_APP_URL` to your web app URL.
+2. At the top of `app.js`, set `APPS_SCRIPT_WEB_APP_URL` to your web app URL.
 3. Open `index.html` in a browser.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The chat page |
+| `index.html` | The page and the drawing |
+| `style.css` | Layout, colours and movement |
+| `app.js` | Smoke, lamp and conversation |
 | `code.gs` | The Apps Script backend |
 
 ## Ideas for later
 
-Voice input, saved conversations and a choice of models.
+Voice input and saved conversations.
 
 ## Credits
 

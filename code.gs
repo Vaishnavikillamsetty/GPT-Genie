@@ -42,13 +42,16 @@ function doPost(e) {
     if (!prompt) {
       return output.setContent(JSON.stringify({ error: "No prompt provided." }));
     }
+    if (prompt.length > 4000) {
+      return output.setContent(JSON.stringify({ error: "Please keep the question under 4,000 characters." }));
+    }
 
     // Prepare the payload for the Gemini API
     const payload = {
-      contents: [{
+      contents: readHistory(e.parameter.history).concat({
         role: "user",
         parts: [{ text: prompt }]
-      }],
+      }),
       generationConfig: {
         temperature: 0.7, // Adjust creativity
         topP: 0.95,
@@ -80,15 +83,29 @@ function doPost(e) {
       if (geminiText) {
         return output.setContent(JSON.stringify({ response: geminiText }));
       } else {
-        return output.setContent(JSON.stringify({ error: "Unexpected Gemini API response structure.", rawResponse: jsonResponse }));
+        return output.setContent(JSON.stringify({ error: "Gemini sent no answer. Please try asking in another way." }));
       }
     } else {
-      return output.setContent(JSON.stringify({ error: `Gemini API error: ${responseCode} - ${responseBody}` }));
+      // The details stay in the Apps Script log, because visitors should not see them
+      console.error(`Gemini API error ${responseCode}: ${responseBody}`);
+      const message = responseCode === 429 ? 'The daily limit of free answers is used up. Please try again later.' : 'Gemini could not answer right now. Please try again later.';
+      return output.setContent(JSON.stringify({ error: message }));
     }
 
   } catch (error) {
     // Log the error for debugging in Apps Script dashboard
     console.error("Error in doPost:", error);
-    return output.setContent(JSON.stringify({ error: `An unexpected error occurred: ${error.message}` }));
+    return output.setContent(JSON.stringify({ error: 'Something went wrong. Please try again.' }));
+  }
+}
+
+/** Reads the earlier messages the page sends, so follow-up questions make sense. */
+function readHistory(json) {
+  try {
+    return JSON.parse(json || '[]').slice(-10)
+      .filter((turn) => (turn.role === 'user' || turn.role === 'model') && turn.text)
+      .map((turn) => ({ role: turn.role, parts: [{ text: String(turn.text).slice(0, 8000) }] }));
+  } catch (error) {
+    return [];
   }
 }
