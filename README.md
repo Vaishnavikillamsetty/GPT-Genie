@@ -22,6 +22,7 @@ A **modern web chat interface** using **HTML, Tailwind CSS, and JavaScript** to 
 2. Create a **New Project**.  
 3. Delete the default code in `Code.gs`.  
 4. Copy and paste the `Code.gs` file from this repo.  
+   Then open **Project Settings > Script Properties** and add `GEMINI_API_KEY` with your key. Never paste the key into the code.  
 5. Deploy as a **Web App** → choose **Execute as: Me**, **Who has access: Anyone**.  
 6. Copy the **Web App URL**. (This is already added in the `index.html` file of this repo.)
 
